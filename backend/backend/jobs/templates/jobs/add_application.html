@@ -1,0 +1,78 @@
+{% extends 'jobs/base.html' %}
+{% block title %}Add Job — JobTrack AI{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <h1><i class="fas fa-plus-circle me-2" style="color:#a78bfa;"></i>Add New Application</h1>
+        <p>Track a new job and let AI help you prepare</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="white-card">
+
+                <!-- AI TIP -->
+                <div style="background:linear-gradient(135deg,#ede9fe,#f5f3ff); border:1px solid #c4b5fd; border-radius:14px; padding:1.1rem 1.3rem; margin-bottom:2rem;">
+                    <div style="font-weight:700; color:#6366f1; margin-bottom:0.3rem; font-size:0.95rem;">
+                        <i class="fas fa-lightbulb me-2"></i>Pro Tip
+                    </div>
+                    <div style="font-size:0.875rem; color:#4c1d95; line-height:1.6;">
+                        Paste the <strong>full job description</strong> — AI will analyze it and give you personalized resume tips, required skills, and interview topics!
+                    </div>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row g-4">
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label"><i class="fas fa-building me-2" style="color:#6366f1;"></i>Company Name</label>
+                            {{ form.company_name }}
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label"><i class="fas fa-user-tie me-2" style="color:#6366f1;"></i>Job Role</label>
+                            {{ form.job_role }}
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label"><i class="fas fa-flag me-2" style="color:#6366f1;"></i>Status</label>
+                            {{ form.status }}
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">
+                                <i class="fas fa-file-alt me-2" style="color:#6366f1;"></i>Job Description
+                                <span style="font-weight:400; color:var(--text-muted); font-size:0.82rem;">(Paste for AI analysis)</span>
+                            </label>
+                            {{ form.job_description }}
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">
+                                <i class="fas fa-sticky-note me-2" style="color:#6366f1;"></i>Personal Notes
+                                <span style="font-weight:400; color:var(--text-muted); font-size:0.82rem;">(optional)</span>
+                            </label>
+                            {{ form.notes }}
+                        </div>
+
+                        <div class="col-12 d-flex gap-3 pt-2">
+                            <button type="submit" class="btn btn-lg px-5 fw-bold rounded-pill flex-grow-1"
+                                style="background:linear-gradient(135deg,#6366f1,#8b5cf6); color:white; border:none; box-shadow:0 4px 15px rgba(99,102,241,0.4);">
+                                <i class="fas fa-save me-2"></i>Save Application
+                            </button>
+                            <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg px-4 rounded-pill">
+                                Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

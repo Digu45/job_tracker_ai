@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobTrack AI{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --dark: #0f172a;
+            --card-bg: #ffffff;
+            --bg: #f1f5f9;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 24px rgba(99,102,241,0.08);
+            --shadow-hover: 0 8px 32px rgba(99,102,241,0.18);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e1b4b 100%);
+            padding: 0.9rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.75) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .nav-link:hover { color: #fff !important; background: rgba(255,255,255,0.1); }
+        .btn-nav-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff !important;
+            border-radius: 10px;
+            padding: 0.45rem 1.2rem !important;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+            transition: all 0.2s;
+        }
+        .btn-nav-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(99,102,241,0.5); }
+        .user-badge {
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.9) !important;
+            border-radius: 10px;
+            padding: 0.45rem 1rem !important;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* ALERTS / MESSAGES */
+        .alert-container { position: fixed; top: 80px; right: 20px; z-index: 9999; min-width: 300px; max-width: 400px; }
+        .alert { border: none; border-radius: 12px; font-weight: 500; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+
+        /* PAGE HERO */
+        .page-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e1b4b 100%);
+            color: white;
+            padding: 2.5rem 0 2rem;
+            margin-bottom: 2rem;
+        }
+        .page-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.9rem;
+            margin-bottom: 0.3rem;
+        }
+        .page-hero p { color: rgba(255,255,255,0.6); font-size: 0.95rem; margin: 0; }
+
+        /* STAT CARDS */
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .stat-card.total::before { background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+        .stat-card.applied::before { background: var(--info); }
+        .stat-card.interview::before { background: var(--warning); }
+        .stat-card.offer::before { background: var(--success); }
+        .stat-card.rejected::before { background: var(--danger); }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .stat-number { font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem; font-weight: 700; line-height: 1; }
+        .stat-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-top: 0.3rem; }
+        .stat-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+
+        /* JOB CARDS */
+        .job-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .job-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
+        .company-logo {
+            width: 46px; height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .company-name { font-weight: 700; font-size: 1rem; color: var(--text); }
+        .job-role-text { color: var(--text-muted); font-size: 0.88rem; font-weight: 500; }
+
+        /* STATUS BADGES */
+        .badge-status { padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+        .badge-applied { background: #dbeafe; color: #1d4ed8; }
+        .badge-interview { background: #fef3c7; color: #b45309; }
+        .badge-offer { background: #d1fae5; color: #065f46; }
+        .badge-rejected { background: #fee2e2; color: #991b1b; }
+
+        /* BUTTONS */
+        .btn-action { width: 34px; height: 34px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; border: none; cursor: pointer; transition: all 0.2s; font-size: 0.8rem; }
+        .btn-ai { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; width: auto; padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; }
+        .btn-ai:hover { transform: translateY(-1px); opacity: 0.9; color: white; }
+        .btn-delete { background: #fee2e2; color: var(--danger); }
+        .btn-delete:hover { background: var(--danger); color: white; }
+        .btn-edit { background: #fef3c7; color: #b45309; }
+        .btn-edit:hover { background: var(--warning); color: white; }
+        .btn-view { background: #dbeafe; color: var(--info); }
+        .btn-view:hover { background: var(--info); color: white; }
+
+        /* AI BOX */
+        .ai-box { background: linear-gradient(135deg, #f0f0ff, #f5f3ff); border: 1px solid #c4b5fd; border-radius: 12px; padding: 1rem 1.2rem; margin-top: 1rem; font-size: 0.84rem; line-height: 1.7; color: #3b0764; }
+        .ai-box-header { font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+
+        /* FILTER TABS */
+        .filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .filter-tab { padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; text-decoration: none; transition: all 0.2s; border: 2px solid transparent; }
+        .filter-tab:hover { text-decoration: none; transform: translateY(-1px); }
+        .filter-tab-all { background: #f1f5f9; color: var(--text-muted); }
+        .filter-tab-all.active, .filter-tab-all:hover { background: var(--primary); color: white; }
+        .filter-tab-applied { background: #dbeafe; color: #1d4ed8; }
+        .filter-tab-applied.active, .filter-tab-applied:hover { border-color: #1d4ed8; background: #bfdbfe; }
+        .filter-tab-interview { background: #fef3c7; color: #b45309; }
+        .filter-tab-interview.active, .filter-tab-interview:hover { border-color: #b45309; background: #fde68a; }
+        .filter-tab-offer { background: #d1fae5; color: #065f46; }
+        .filter-tab-offer.active, .filter-tab-offer:hover { border-color: #065f46; background: #a7f3d0; }
+        .filter-tab-rejected { background: #fee2e2; color: #991b1b; }
+        .filter-tab-rejected.active, .filter-tab-rejected:hover { border-color: #991b1b; background: #fecaca; }
+
+        /* SECTION HEADER */
+        .section-header { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--dark); }
+
+        /* STATUS SELECT */
+        .status-select { font-size: 0.8rem; padding: 0.25rem 0.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+
+        /* EMPTY STATE */
+        .empty-state { text-align: center; padding: 4rem 2rem; color: var(--text-muted); }
+        .empty-state-icon { font-size: 4rem; margin-bottom: 1rem; opacity: 0.3; }
+
+        /* DATE BADGE */
+        .date-badge { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+        /* CARD — white box */
+        .white-card { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: var(--shadow); border: 1px solid var(--border); }
+
+        /* FORM LABELS */
+        .form-label { font-weight: 600; color: var(--text); margin-bottom: 0.4rem; font-size: 0.9rem; }
+        .form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+
+        /* FOOTER */
+        .footer { background: var(--dark); color: rgba(255,255,255,0.4); text-align: center; padding: 1.5rem; font-size: 0.82rem; margin-top: 3rem; }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeInUp 0.4s ease forwards; opacity: 0; }
+        .animate-in:nth-child(1) { animation-delay: 0.05s; }
+        .animate-in:nth-child(2) { animation-delay: 0.1s; }
+        .animate-in:nth-child(3) { animation-delay: 0.15s; }
+        .animate-in:nth-child(4) { animation-delay: 0.2s; }
+        .animate-in:nth-child(5) { animation-delay: 0.25s; }
+        .animate-in:nth-child(6) { animation-delay: 0.3s; }
+
+        /* DETAIL PAGE */
+        .detail-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .detail-value { font-size: 0.95rem; color: var(--text); line-height: 1.6; }
+
+        @media (max-width: 768px) {
+            .stat-number { font-size: 2rem; }
+            .page-hero h1 { font-size: 1.5rem; }
+            .white-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{% if user.is_authenticated %}{% url 'home' %}{% else %}{% url 'login' %}{% endif %}">
+            <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+            JobTrack <span style="color:#a78bfa;">AI</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <i class="fas fa-bars text-white"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            <i class="fas fa-home me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-nav-primary" href="{% url 'add_application' %}">
+                            <i class="fas fa-plus me-1"></i> Add Job
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link user-badge">
+                            <i class="fas fa-user-circle me-1"></i> {{ user.username }}
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}" style="color: #fca5a5 !important;">
+                            <i class="fas fa-sign-out-alt me-1"></i> Logout
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-nav-primary" href="{% url 'register' %}">Register</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- FLASH MESSAGES -->
+{% if messages %}
+<div class="alert-container">
+    {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == 'warning' %}warning{% elif message.tags == 'success' %}success{% else %}info{% endif %} alert-dismissible fade show" role="alert">
+        {% if message.tags == 'success' %}<i class="fas fa-check-circle me-2"></i>
+        {% elif message.tags == 'error' %}<i class="fas fa-exclamation-circle me-2"></i>
+        {% elif message.tags == 'warning' %}<i class="fas fa-exclamation-triangle me-2"></i>
+        {% else %}<i class="fas fa-info-circle me-2"></i>{% endif %}
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- MAIN CONTENT -->
+<main>{% block content %}{% endblock %}</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>Built with ❤️ using Django + Python + MySQL + Groq AI &nbsp;|&nbsp; JobTrack AI &copy; 2025</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Auto dismiss alerts after 4 seconds
+    setTimeout(() => {
+        document.querySelectorAll('.alert').forEach(a => {
+            let bsAlert = bootstrap.Alert.getOrCreateInstance(a);
+            bsAlert.close();
+        });
+    }, 4000);
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

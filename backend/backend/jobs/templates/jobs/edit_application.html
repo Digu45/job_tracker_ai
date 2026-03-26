@@ -1,0 +1,62 @@
+{% extends 'jobs/base.html' %}
+{% block title %}Edit — {{ application.company_name }} | JobTrack AI{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <h1><i class="fas fa-pen me-2" style="color:#a78bfa;"></i>Edit Application</h1>
+        <p>{{ application.company_name }} — {{ application.job_role }}</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="white-card">
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row g-4">
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label"><i class="fas fa-building me-2" style="color:#6366f1;"></i>Company Name</label>
+                            {{ form.company_name }}
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label"><i class="fas fa-user-tie me-2" style="color:#6366f1;"></i>Job Role</label>
+                            {{ form.job_role }}
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label"><i class="fas fa-flag me-2" style="color:#6366f1;"></i>Status</label>
+                            {{ form.status }}
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label"><i class="fas fa-file-alt me-2" style="color:#6366f1;"></i>Job Description</label>
+                            {{ form.job_description }}
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label"><i class="fas fa-sticky-note me-2" style="color:#6366f1;"></i>Personal Notes</label>
+                            {{ form.notes }}
+                        </div>
+
+                        <div class="col-12 d-flex gap-3 pt-2">
+                            <button type="submit" class="btn btn-lg px-5 fw-bold rounded-pill flex-grow-1"
+                                style="background:linear-gradient(135deg,#6366f1,#8b5cf6); color:white; border:none; box-shadow:0 4px 15px rgba(99,102,241,0.4);">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                            <a href="{% url 'detail' application.pk %}" class="btn btn-outline-secondary btn-lg px-4 rounded-pill">
+                                Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

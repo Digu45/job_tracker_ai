@@ -1,0 +1,50 @@
+{% extends 'jobs/base.html' %}
+{% block title %}Login — JobTrack AI{% endblock %}
+{% block content %}
+<div style="min-height:90vh; background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%); display:flex; align-items:center; padding:3rem 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+                <div class="text-center mb-4">
+                    <div style="width:64px;height:64px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;box-shadow:0 8px 24px rgba(99,102,241,0.4);">
+                        <i class="fas fa-briefcase text-white" style="font-size:1.6rem;"></i>
+                    </div>
+                    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:white;font-size:1.8rem;">JobTrack <span style="color:#a78bfa;">AI</span></h2>
+                    <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;">Welcome back! Sign in to continue.</p>
+                </div>
+                <div style="background:white;border-radius:24px;padding:2.5rem;box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+                    <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#0f172a;margin-bottom:1.8rem;text-align:center;">Sign In</h4>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-user me-2" style="color:#6366f1;"></i>Username</label>
+                            {{ form.username }}
+                            {% if form.username.errors %}<div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>{% endif %}
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-lock me-2" style="color:#6366f1;"></i>Password</label>
+                            {{ form.password }}
+                            {% if form.password.errors %}<div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>{% endif %}
+                        </div>
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger rounded-3 py-2 mb-3" style="font-size:0.88rem;">
+                            <i class="fas fa-exclamation-circle me-2"></i>{{ form.non_field_errors.0 }}
+                        </div>
+                        {% endif %}
+                        <button type="submit" class="btn btn-lg w-100 fw-bold rounded-pill mt-2" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;border:none;padding:0.75rem;box-shadow:0 4px 15px rgba(99,102,241,0.4);">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </button>
+                    </form>
+                    <div class="text-center my-4" style="position:relative;">
+                        <hr style="border-color:#e2e8f0;">
+                        <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:0 1rem;color:#94a3b8;font-size:0.85rem;">Don't have an account?</span>
+                    </div>
+                    <a href="{% url 'register' %}" class="btn btn-lg w-100 fw-bold rounded-pill" style="background:#f1f5f9;color:#6366f1;border:2px solid #e2e8f0;">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

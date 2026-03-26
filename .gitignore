@@ -1,0 +1,34 @@
+# Virtual Environment
+venv/
+
+# Python cache
+*.pyc
+*.pyo
+__pycache__/
+
+# Database
+*.sqlite3
+
+# Text files
+*.txt
+
+# Environment variables
+.env
+.env.local
+
+# Mac files
+.DS_Store
+.DS_Store?
+
+# Django
+*.log
+local_settings.py
+
+# Media files
+media/
+
+# Static files
+staticfiles/
+*.txt
+__pycache__/
+*.pyc

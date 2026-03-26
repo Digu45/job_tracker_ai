@@ -1,0 +1,111 @@
+{% extends 'jobs/base.html' %} {% block title %}Edit — {{
+application.company_name }} | JobTrack AI{% endblock %} {% block content %}
+<div class="page-hero">
+  <div class="container">
+    <h1>
+      <i class="fas fa-pen me-2" style="color: #a78bfa"></i>Edit Application
+    </h1>
+    <p>{{ application.company_name }} — {{ application.job_role }}</p>
+  </div>
+</div>
+
+<div class="container pb-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+      <div class="white-card">
+        <form method="POST">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <label class="form-label"
+                ><i class="fas fa-building me-1" style="color: #6366f1"></i
+                >Company Name</label
+              >
+              {{ form.company_name }}
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label"
+                ><i class="fas fa-user-tie me-1" style="color: #6366f1"></i>Job
+                Role</label
+              >
+              {{ form.job_role }}
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label"
+                ><i class="fas fa-flag me-1" style="color: #6366f1"></i
+                >Status</label
+              >
+              {{ form.status }}
+            </div>
+            
+        <!-- Interview Date — JS se show/hide hoga -->
+<div class="col-12 col-sm-6" id="interview-date-field" style="display:none;">
+    <label class="form-label">
+        <i class="fas fa-calendar-check me-1" style="color:#6366f1;"></i>
+        Interview Date
+        <span style="font-weight:400; color:var(--text-muted); font-size:0.78rem;">(optional)</span>
+    </label>
+    {{ form.interview_date }}
+</div>
+
+<div class="col-12">
+    <label class="form-label">
+        <i class="fas fa-file-alt me-1" style="color:#6366f1;"></i>
+        Job Description
+        <span style="font-weight:400; color:var(--text-muted); font-size:0.78rem;">(Paste for AI analysis)</span>
+    </label>
+    {{ form.job_description }}
+</div>
+            <div class="col-12">
+              <label class="form-label"
+                ><i class="fas fa-sticky-note me-1" style="color: #6366f1"></i
+                >Personal Notes</label
+              >
+              {{ form.notes }}
+            </div>
+            <div
+              class="col-12 d-flex gap-2 gap-sm-3 pt-1 flex-column flex-sm-row"
+            >
+              <button
+                type="submit"
+                class="btn btn-lg fw-bold rounded-pill flex-grow-1"
+                style="
+                  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                  color: white;
+                  border: none;
+                  font-size: 0.95rem;
+                "
+              >
+                <i class="fas fa-save me-2"></i>Save Changes
+              </button>
+              <a
+                href="{% url 'detail' application.pk %}"
+                class="btn btn-outline-secondary btn-lg rounded-pill px-4"
+                style="font-size: 0.95rem"
+                >Cancel</a
+              >
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% block extra_js %}
+<script>
+    const statusSelect = document.querySelector('select[name="status"]');
+    const dateField = document.getElementById('interview-date-field');
+
+    function toggleDateField() {
+        if (statusSelect.value === 'interview') {
+            dateField.style.display = 'block';
+        } else {
+            dateField.style.display = 'none';
+        }
+    }
+
+    statusSelect.addEventListener('change', toggleDateField);
+    toggleDateField();
+</script>
+{% endblock %}
+{% endblock %}
