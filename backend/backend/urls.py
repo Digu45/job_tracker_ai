@@ -21,3 +21,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
      path('', include('jobs.urls')),
 ]
+
+# FLOW:
+# User types URL →
+# backend/urls.py check karo →
+# jobs/urls.py check karo →
+# Matching view call karo →
+# Response return karo

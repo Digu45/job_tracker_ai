@@ -40,6 +40,9 @@ def register_view(request):
 
     return render(request, 'jobs/register.html', {'form': form})
 
+#FLOW:
+# register → GET request → Empty form
+# User fills → POST → Validate → Save → Login → /home
 
 # =====================
 # LOGIN
@@ -62,6 +65,9 @@ def login_view(request):
 
     return render(request, 'jobs/login.html', {'form': form})
 
+# FLOW:
+# /login → POST → Check credentials →
+# Create session → /home
 
 # =====================
 # LOGOUT
@@ -134,6 +140,13 @@ def home(request):
         'search_query': search_query,
         'sort_by': sort_by,
     })
+
+# FLOW:
+# /home → Check login → Get user's jobs →
+# Calculate stats → Apply filters/search/sort →
+# Calculate countdown → Send to template → Show dashboard
+
+
 # =====================
 # ADD Application
 # =====================
@@ -152,6 +165,12 @@ def add_application(request):
 
     return render(request, 'jobs/add_application.html', {'form': form})
 
+#FLOW:
+# /add → GET → Empty form →
+# User fills → POST → Validate →
+# Assign user → Save → /home
+
+
 
 # =====================
 # DETAIL Page
@@ -161,6 +180,11 @@ def detail_application(request, pk):
     # get_object_or_404 — agar id exist nahi karta toh 404 show karo
     application = get_object_or_404(JobApplication, pk=pk, user=request.user)
     return render(request, 'jobs/detail.html', {'application': application})
+
+# FLOW:
+# /job/1/ → Get job with ID=1 →
+# Check belongs to current user →
+# Show detail page
 
 
 # =====================
@@ -276,3 +300,9 @@ Be concise and practical. Use bullet points.
         messages.error(request, f'Error: {str(e)}')
 
     return redirect('detail', pk=pk)
+
+# FLOW:
+# AI Analyze button → POST to /job/1/analyze/ →
+# Get job description → Create prompt →
+# POST to Groq API → Get AI response →
+# Save to database → Show on detail page

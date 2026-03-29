@@ -129,9 +129,9 @@ STATIC_URL = 'static/'
 
 
 # Login/Logout redirect
-LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'home'
-LOGOUT_REDIRECT_URL = 'login'
+LOGIN_URL = 'login' #Login page la url
+LOGIN_REDIRECT_URL = 'home' # login ke baad yaha jao
+LOGOUT_REDIRECT_URL = 'login' #logout ke baad fir login pe aaao
 
 
 

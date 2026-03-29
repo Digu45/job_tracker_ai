@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm  #Ye Django ne already banaya hai
 from django.contrib.auth.models import User
 from .models import JobApplication
 
@@ -40,8 +40,8 @@ class RegisterForm(UserCreationForm):
 # LOGIN FORM
 # =====================
 class LoginForm(AuthenticationForm):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, *args, **kwargs):  #LoginForm banate waqt Django internally kuch values bhejta hai — request, data, etc. Hume pata nahi kitni values aayengi → *args  = Jo bhi positional values aayein → **kwargs = Jo bhi named values aayein
+        super().__init__(*args, **kwargs)   
         self.fields['username'].widget.attrs.update({
             'class': 'form-control form-control-lg',
             'placeholder': 'Your username'

@@ -133,6 +133,7 @@
                     {{ job.notes|truncatechars:70 }}
                 </p>
                 {% endif %}
+             
 
                 <!-- Status Update Form -->
                 <form method="POST" action="{% url 'update_status' job.pk %}" class="mb-3">

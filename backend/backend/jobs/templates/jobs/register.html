@@ -2,97 +2,83 @@
 {% block title %}Register — JobTrack AI{% endblock %}
 
 {% block content %}
-<div style="min-height: 90vh; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); display: flex; align-items: center; padding: 3rem 0;">
+<div style="min-height:90vh;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);display:flex;align-items:center;padding:1.5rem 0;">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
 
                 <!-- LOGO -->
                 <div class="text-center mb-4">
-                    <div style="width:64px; height:64px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius:18px; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; box-shadow: 0 8px 24px rgba(99,102,241,0.4);">
-                        <i class="fas fa-briefcase text-white" style="font-size:1.6rem;"></i>
+                    <div style="width:56px;height:56px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;box-shadow:0 8px 24px rgba(99,102,241,0.4);">
+                        <i class="fas fa-briefcase text-white" style="font-size:1.4rem;"></i>
                     </div>
-                    <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; color:white; font-size:1.8rem;">
+                    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:white;font-size:clamp(1.4rem,4vw,1.8rem);">
                         JobTrack <span style="color:#a78bfa;">AI</span>
                     </h2>
-                    <p style="color:rgba(255,255,255,0.5); font-size:0.9rem;">Create your free account today!</p>
+                    <p style="color:rgba(255,255,255,0.5);font-size:0.88rem;margin:0;">Create your free account today!</p>
                 </div>
 
                 <!-- CARD -->
-                <div style="background:white; border-radius:24px; padding:2.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
+                <div style="background:white;border-radius:20px;padding:clamp(1.5rem,4vw,2.5rem);box-shadow:0 20px 60px rgba(0,0,0,0.4);">
 
-                    <h4 style="font-family:'Space Grotesk',sans-serif; font-weight:700; color:#0f172a; margin-bottom:1.8rem; text-align:center;">
+                    <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#0f172a;margin-bottom:1.5rem;text-align:center;font-size:1.2rem;">
                         Create Account
                     </h4>
 
                     <form method="POST">
                         {% csrf_token %}
 
-                        <!-- Username -->
                         <div class="mb-3">
-                            <label class="form-label">
-                                <i class="fas fa-user me-2" style="color:#6366f1;"></i>Username
-                            </label>
+                            <label class="form-label"><i class="fas fa-user me-2" style="color:#6366f1;"></i>Username</label>
                             {{ form.username }}
                             {% if form.username.errors %}
-                                <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                            <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
                             {% endif %}
                         </div>
 
-                        <!-- Email -->
                         <div class="mb-3">
-                            <label class="form-label">
-                                <i class="fas fa-envelope me-2" style="color:#6366f1;"></i>Email
-                            </label>
+                            <label class="form-label"><i class="fas fa-envelope me-2" style="color:#6366f1;"></i>Email</label>
                             {{ form.email }}
                             {% if form.email.errors %}
-                                <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
+                            <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
                             {% endif %}
                         </div>
 
-                        <!-- Password -->
                         <div class="mb-3">
-                            <label class="form-label">
-                                <i class="fas fa-lock me-2" style="color:#6366f1;"></i>Password
-                            </label>
+                            <label class="form-label"><i class="fas fa-lock me-2" style="color:#6366f1;"></i>Password</label>
                             {{ form.password1 }}
                             {% if form.password1.errors %}
-                                <div class="text-danger small mt-1">{{ form.password1.errors.0 }}</div>
+                            <div class="text-danger small mt-1">{{ form.password1.errors.0 }}</div>
                             {% endif %}
                         </div>
 
-                        <!-- Confirm Password -->
                         <div class="mb-4">
-                            <label class="form-label">
-                                <i class="fas fa-lock me-2" style="color:#6366f1;"></i>Confirm Password
-                            </label>
+                            <label class="form-label"><i class="fas fa-lock me-2" style="color:#6366f1;"></i>Confirm Password</label>
                             {{ form.password2 }}
                             {% if form.password2.errors %}
-                                <div class="text-danger small mt-1">{{ form.password2.errors.0 }}</div>
+                            <div class="text-danger small mt-1">{{ form.password2.errors.0 }}</div>
                             {% endif %}
                         </div>
 
-                        <!-- Submit -->
-                        <button type="submit" class="btn btn-lg w-100 fw-bold rounded-pill"
-                            style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color:white; border:none; padding:0.75rem; box-shadow: 0 4px 15px rgba(99,102,241,0.4);">
+                        <button type="submit" class="btn w-100 fw-bold rounded-pill py-2"
+                            style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;border:none;font-size:0.95rem;box-shadow:0 4px 15px rgba(99,102,241,0.4);">
                             <i class="fas fa-rocket me-2"></i>Create Account
                         </button>
                     </form>
 
-                    <!-- Divider -->
-                    <div class="text-center my-4" style="position:relative;">
+                    <div class="text-center my-3" style="position:relative;">
                         <hr style="border-color:#e2e8f0;">
-                        <span style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:0 1rem; color:#94a3b8; font-size:0.85rem;">
+                        <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:0 0.75rem;color:#94a3b8;font-size:0.82rem;white-space:nowrap;">
                             Already have an account?
                         </span>
                     </div>
 
-                    <a href="{% url 'login' %}" class="btn btn-lg w-100 fw-bold rounded-pill"
-                        style="background:#f1f5f9; color:#6366f1; border:2px solid #e2e8f0;">
+                    <a href="{% url 'login' %}" class="btn w-100 fw-bold rounded-pill py-2"
+                        style="background:#f1f5f9;color:#6366f1;border:2px solid #e2e8f0;font-size:0.9rem;">
                         <i class="fas fa-sign-in-alt me-2"></i>Sign In Instead
                     </a>
-
                 </div>
+
             </div>
         </div>
     </div>
